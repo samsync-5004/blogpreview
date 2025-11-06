@@ -1,0 +1,146 @@
+/* Fonts: load local Figtree files shipped in assets/fonts/static
+   Colors and typography come from style-guide.md
+*/
+
+:root{
+  --yellow: hsl(47, 88%, 63%);
+  --white: hsl(0, 0%, 100%);
+  --gray-500: hsl(0, 0%, 42%);
+  --gray-950: hsl(0, 0%, 7%);
+
+  --body-font: 'Figtree', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+}
+
+/* Local font faces */
+@font-face{
+  font-family: 'Figtree';
+  src: url('./assets/fonts/static/Figtree-Medium.ttf') format('truetype');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face{
+  font-family: 'Figtree';
+  src: url('./assets/fonts/static/Figtree-ExtraBold.ttf') format('truetype');
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Page baseline */
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family:var(--body-font);
+  background: linear-gradient(180deg, hsl(0,0%,100%) 0%, hsl(0,0%,100%) 100%); /* keep white neutral background */
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:40px;
+}
+
+/* Card container */
+.card-wrapper{
+  /* Limit the wrapper so the card doesn't scale too large on desktop; keeps preview scale */
+  width: min(880px, 92vw);
+}
+.card{
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 20px 30px rgba(7, 10, 18, 0.12);
+  background: transparent; /* use panel/background blocks for color to avoid inverting embedded SVG colors */
+}
+
+.illustration-wrap{
+  background: var(--yellow);
+  display:block;
+}
+.card .illustration{
+  width:100%;
+  display:block;
+  height:auto;
+}
+.card-content{
+  padding: 24px;
+  background: var(--gray-950);
+  color: var(--white);
+}
+.category{
+  display:inline-block;
+  background: var(--yellow);
+  color: var(--gray-950);
+  padding:6px 10px;
+  border-radius: 8px;
+  font-weight:800; /* Figtree 800 as requested */
+  font-size:13px;
+}
+.title{
+  margin-top:14px;
+  margin-bottom:12px;
+  font-size:20px;
+  line-height:1.1;
+  font-weight:800; /* use bold weight */
+}
+.meta{
+  color:var(--gray-500);
+  font-size:14px;
+  margin-bottom:18px;
+}
+.description{
+  color:var(--white);
+  opacity:0.9;
+  font-size:16px;
+  margin-bottom:18px;
+}
+.author-row{
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+.author-row img{
+  width:40px;
+  height:40px;
+  border-radius:50%;
+  object-fit:cover;
+  border:2px solid rgba(255,255,255,0.06);
+}
+.author-name{
+  font-weight:500; /* Figtree 500 */
+  color:var(--white);
+}
+.pub-date{
+  color:var(--gray-500);
+  font-size:13px;
+}
+
+/* Responsive: For larger screens show illustration on left and content on right */
+@media(min-width:700px){
+  .card{
+    display:flex;
+    max-width:880px;
+    align-items:stretch;
+  }
+  .illustration-wrap{
+    width:420px;
+    flex:0 0 420px;
+    display:block;
+  }
+  /* Keep the illustration at its natural aspect ratio on desktop so it doesn't appear "zoomed in" */
+  .card .illustration{
+    width:100%;
+    height:auto;
+    object-fit:contain;
+    display:block;
+    max-width:420px;
+  }
+  .card-content{
+    flex:1;
+    padding:36px;
+  }
+}
+
+/* Small helper for attribution link color consistent with guide */
+.attribution a{ color: hsl(228, 45%, 44%); }
